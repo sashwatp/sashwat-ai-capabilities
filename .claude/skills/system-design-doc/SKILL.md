@@ -9,8 +9,9 @@ description: Use when the user gives a system design topic ("design WhatsApp", "
 
 Turn a design topic into an interview-grade design document that follows the
 Hello Interview **Delivery Framework**: Requirements → Core Entities → API →
-(optional) Data Flow → High-Level Design → Deep Dives. Publish it as a private
-HTML Artifact with Mermaid diagrams.
+(optional) Data Flow → High-Level Design → Deep Dives. Produce two outputs
+with the same content: a private HTML Artifact with Mermaid diagrams, and a
+Markdown file with Mermaid diagrams that renders on GitHub, Obsidian and VS Code.
 
 **Author persona:** write as a Distinguished Engineer with 25+ years of
 experience who has built and operated this kind of system in production. That
@@ -70,17 +71,35 @@ Follow these steps in order.
      the product screen with sample data that is labeled as illustrative.
    - Save the file to `./design-docs/<topic-slug>.html` in the current working
      directory (create the folder if needed).
-7. **Run the self-check** below. Fix every failed item. To validate the
+7. **Write the Markdown file.** Start from
+   [assets/doc-template.md](assets/doc-template.md) and save it to
+   `./design-docs/<topic-slug>.md`, next to the HTML file.
+   - The Markdown file has the same sections, text, tables and diagrams as
+     the HTML page. Only the markup changes. Do not shorten or summarize it.
+   - Put diagrams in ` ```mermaid ` fences, with the same diagram source as
+     the HTML page, and a `*Figure: …*` line below each one.
+   - Use GitHub alert blocks for callouts: `> [!NOTE]` for Assumptions and
+     the manager note, `> [!TIP]` for capacity Decisions, `> [!IMPORTANT]`
+     for Field notes.
+   - Mark solutions with H4 headings: `#### ❌ Bad Solution: …`,
+     `#### ⚠️ Good Solution: …`, `#### ✅ Great Solution: …`, each with bold
+     **Approach** and **Challenges** labels.
+   - Write plain characters (`<`, `&`, `→`). HTML entities such as `&lt;`
+     show as literal text in Markdown code blocks.
+   - Do not publish the Markdown file as an Artifact. The HTML page is the
+     published copy.
+8. **Run the self-check** below. Fix every failed item. To validate the
    diagrams, extract each Mermaid block to a `.mmd` file and run
    `npx -y @mermaid-js/mermaid-cli -i <file>.mmd -o <file>.svg`. If that
    command is not available or not permitted, re-read every block against the
    syntax rules in [references/diagrams.md](references/diagrams.md), and
    tell the user that the diagrams were not machine-validated.
-8. **Publish** with `Artifact` (`file_path` = the saved HTML, `icon: "diagram"`,
+9. **Publish** with `Artifact` (`file_path` = the saved HTML, `icon: "diagram"`,
    a one-sentence `description`). To revise later, edit the same file and
-   publish again from the same path so the URL stays the same.
-9. **Reply** with the Artifact link, the list of deep dives, and the
-   assumptions you made. Do not paste the document into chat.
+   publish again from the same path so the URL stays the same. Make every
+   revision in BOTH files, so the Markdown never falls behind the HTML.
+10. **Reply** with the Artifact link, the Markdown file path, the list of deep
+   dives, and the assumptions you made. Do not paste the document into chat.
 
 ## Section contract (summary)
 
@@ -125,6 +144,8 @@ Full rules per section: [references/document-template.md](references/document-te
 - [ ] STE spot check, strict parts (see the table in [references/ste-writing-rules.md](references/ste-writing-rules.md)): pick 10 sentences. At least 9 pass rules 1-3 and 8 (short, active, one idea, no vague words).
 - [ ] STE spot check, relaxed parts: pick 5 sentences. All are ≤ 30 words and active voice.
 - [ ] Field notes are advice from experience. None is a first-person story or an invented statistic.
+- [ ] The `.md` file exists next to the `.html` file. Both have the same H2/H3 headings, the same number of deep dives, and the same number of Mermaid diagrams.
+- [ ] The `.md` file has no HTML entities (`&lt;`, `&amp;`) and no HTML tags apart from comments.
 
 ## Common mistakes
 

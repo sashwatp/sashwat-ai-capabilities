@@ -30,9 +30,10 @@ Mermaid syntax errors show as a red error box, so follow these rules exactly.
    splits one component into several (for example, `redis` into
    `shard1`..`shard3`), new IDs are fine; keep the original label as a
    `subgraph` title so the reader sees the link.
-3. **No raw `<` or `&` inside the `<pre>`** — the browser parses them as
-   HTML. Write `&lt;` and `&amp;`, or rephrase ("p99 under 500 ms"). `>` and
-   arrows like `-->` are safe.
+3. **No `<` or `&` in diagram text.** Rephrase instead ("p99 under 500 ms",
+   "A and B"). In the HTML `<pre>`, the browser parses them as HTML; in the
+   Markdown fence, `&lt;` shows as literal text. Rephrasing keeps one diagram
+   source that works in both files. `>` and arrows like `-->` are safe.
 4. No double quotes inside a quoted label. Write `#quot;` if one is
    unavoidable. Keep labels to 1-5 words; put detail in the text.
 5. Shapes: services `["…"]`, databases `[("…")]`, queues/streams `[["…"]]`,
