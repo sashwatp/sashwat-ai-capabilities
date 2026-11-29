@@ -1,0 +1,186 @@
+<!-- Artifact page: the platform adds doctype/html/head/body. Do not add them.
+     Mermaid renders natively from <pre class="mermaid">. Do not load a Mermaid library. -->
+<!-- Title: 2-4 word name, e.g. "WhatsApp System Design" -->
+<title>{System} System Design</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --text: #1d1f23; --muted: #5b616b;
+    --border: #e3e0d8; --accent: #2f5bd3; --code-bg: #f3f1ec;
+    --bad: #c2412d; --bad-bg: #fdf1ee; --good: #b7791f; --good-bg: #fdf7ea;
+    --great: #1f8a4c; --great-bg: #ecf7f0; --note: #6b4fc8; --note-bg: #f3f0fc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15171b; --surface: #1c1f24; --text: #e8e6e1; --muted: #a1a6ae;
+      --border: #2e323a; --accent: #7fa2ff; --code-bg: #23262d;
+      --bad: #f08a76; --bad-bg: #2a1c19; --good: #e6b35c; --good-bg: #2a2417;
+      --great: #6fd19a; --great-bg: #16271e; --note: #b4a2f5; --note-bg: #211d33;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15171b; --surface: #1c1f24; --text: #e8e6e1; --muted: #a1a6ae;
+    --border: #2e323a; --accent: #7fa2ff; --code-bg: #23262d;
+    --bad: #f08a76; --bad-bg: #2a1c19; --good: #e6b35c; --good-bg: #2a2417;
+    --great: #6fd19a; --great-bg: #16271e; --note: #b4a2f5; --note-bg: #211d33;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.65 Inter, system-ui, sans-serif;
+         padding-left: max(16px, env(safe-area-inset-left, 0px));
+         padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  main { max-width: 860px; margin: 0 auto; padding-block: 40px 96px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.5rem; margin: 56px 0 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.15rem; margin: 32px 0 8px; }
+  h4 { margin: 0 0 6px; font-size: 1rem; }
+  h5 { margin: 12px 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  a { color: var(--accent); }
+  .lede { color: var(--muted); font-size: 1.05rem; }
+  .meta { color: var(--muted); font-size: .85rem; }
+  nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 20px; margin: 24px 0; }
+  nav.toc ol { margin: 0; padding-left: 20px; }
+  .label { font-weight: 700; margin: 16px 0 4px; }
+  code, pre { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .88rem; }
+  :not(pre) > code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre.code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .92rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .callout { border-radius: 10px; padding: 12px 16px; margin: 16px 0; border: 1px solid var(--border); background: var(--surface); }
+  .callout > strong:first-child { display: block; margin-bottom: 4px; }
+  .callout.assumptions { border-left: 4px solid var(--accent); }
+  .callout.field-note { border-left: 4px solid var(--note); background: var(--note-bg); }
+  .callout.decision { border-left: 4px solid var(--great); }
+  .serves { display: inline-block; font-size: .8rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); margin-bottom: 8px; }
+  .pattern { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: var(--note-bg); color: var(--note); margin-left: 6px; }
+  .solution { border-radius: 10px; padding: 14px 18px; margin: 14px 0; border: 1px solid var(--border); border-left-width: 5px; }
+  .solution.bad   { border-left-color: var(--bad);   background: var(--bad-bg); }
+  .solution.good  { border-left-color: var(--good);  background: var(--good-bg); }
+  .solution.great { border-left-color: var(--great); background: var(--great-bg); }
+  .solution.bad h4   { color: var(--bad); }
+  .solution.good h4  { color: var(--good); }
+  .solution.great h4 { color: var(--great); }
+  figure.diagram { margin: 20px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; }
+  figure.diagram pre.mermaid { margin: 0; text-align: center; background: none; }
+  figcaption { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 8px; }
+  .levels { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .levels { grid-template-columns: repeat(3, 1fr); } }
+  .levels section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; }
+  .levels h3 { margin-top: 0; }
+  .serves + .serves { margin-left: 6px; }
+  .skip-note, .other-topics { color: var(--muted); font-style: italic; }
+  .other-topics { margin-top: 28px; }
+  .callout.manager-note { border-left: 4px solid var(--good); margin-top: 16px; }
+</style>
+
+<main>
+  <!-- 0. Header -->
+  <h1>Design {System}</h1>
+  <p class="lede">{2-4 sentence problem framing.}</p>
+  <p class="meta">Written from the perspective of a Distinguished Engineer · {date}</p>
+  <aside class="callout assumptions"><strong>Assumptions</strong><ul><li>{…}</li></ul></aside>
+  <nav class="toc"><ol>
+    <li><a href="#problem">Understanding the Problem</a></li>
+    <li><a href="#setup">The Set Up</a></li>
+    <li><a href="#hld">High-Level Design</a></li>
+    <li><a href="#deep-dives">Potential Deep Dives</a></li>
+    <li><a href="#final">Final Design</a></li>
+    <li><a href="#levels">What is Expected at Each Level?</a></li>
+    <li><a href="#cheat-sheet">Interview Cheat Sheet</a></li>
+  </ol></nav>
+
+  <h2 id="problem">1. Understanding the Problem</h2>
+  <h3>Functional Requirements</h3>
+  <p class="label">Core Requirements</p><ol><li>Users should be able to …</li></ol>
+  <p class="label">Below the line (out of scope)</p><ol><li>…</li></ol>
+  <h3>Non-Functional Requirements</h3>
+  <p class="label">Core Requirements</p><ol><li>The system should … (p99 &lt; 200 ms)</li></ol>
+  <p class="label">Below the line (out of scope)</p><ol><li>…</li></ol>
+  <h3>Capacity Estimation</h3>
+  <!-- EITHER the table + decision ... -->
+  <table><tr><th>Quantity</th><th>Math</th><th>Result</th></tr><tr><td>…</td><td>…</td><td>…</td></tr></table>
+  <aside class="callout decision"><strong>Decision</strong>{The design choice this number forces.}</aside>
+  <!-- ... OR, when no number changes the design: -->
+  <p class="skip-note">We skip detailed estimation. The numbers do not change the design at this stage; we will compute them in the deep dives where they matter.</p>
+
+  <h2 id="setup">2. The Set Up</h2>
+  <h3>Core Entities</h3><ol><li><strong>{Entity}</strong>: {one sentence}</li></ol>
+  <h3>API or System Interface</h3>
+  <pre class="code">POST /rides -> Ride
+Body: { fareId }</pre>
+  <p><em>The server takes the user identity from the JWT in the request header. The body never carries <code>userId</code>.</em></p>
+
+  <h2 id="hld">3. High-Level Design</h2>
+  <h3>1) Users should be able to …</h3>
+  <p>{What this step adds.}</p>
+  <figure class="diagram">
+    <pre class="mermaid">
+flowchart LR
+  client(("Client")) -->|"1. request"| api["API Gateway"]
+  api --> svc["Service"]
+  svc --> db[("Database")]
+    </pre>
+    <figcaption>{Caption}</figcaption>
+  </figure>
+  <ol><li>{Numbered flow step}</li></ol>
+  <p class="label">Relevant data model</p>
+  <table><tr><th>Store</th><th>Key / columns</th><th>Why this store</th></tr><tr><td>{Messages - Cassandra}</td><td>{chatId (partition), messageId (clustering), body}</td><td>{one sentence}</td></tr></table>
+  <p>{Optional: "This breaks at … We fix it in Deep Dive n." / how this step meets an NFR that has no deep dive.}</p>
+
+  <!-- Use a sequenceDiagram when the flow has several hops -->
+  <figure class="diagram">
+    <pre class="mermaid">
+sequenceDiagram
+  participant c as Client
+  participant api as API Gateway
+  participant svc as Service
+  c->>api: POST /items
+  api->>svc: create item
+  svc-->>api: itemId
+  api-->>c: 201 Created
+    </pre>
+    <figcaption>{Caption}</figcaption>
+  </figure>
+
+  <h2 id="deep-dives">4. Potential Deep Dives</h2>
+  <h3>1) {Question}?</h3>
+  <span class="serves">Serves NFR {n} — {name}</span><span class="pattern">Pattern: {Scaling Writes}</span>
+  <p><strong>The problem.</strong> {Why the current design fails, with a number.}</p>
+  <div class="solution bad"><h4>Bad Solution: {name}</h4><h5>Approach</h5><p>…</p><h5>Challenges</h5><ul><li>…</li></ul></div>
+  <div class="solution good"><h4>Good Solution: {name}</h4><h5>Approach</h5><p>…</p><h5>Challenges</h5><ul><li>…</li></ul></div>
+  <div class="solution great"><h4>Great Solution: {name}</h4><h5>Approach</h5><ol><li>…</li></ol><h5>Challenges</h5><ul><li>…</li></ul></div>
+  <aside class="callout field-note"><strong>Field note</strong>{Production advice, 1-2 sentences. Not a first-person story.}</aside>
+
+  <!-- After the last deep dive, only if more candidates exist -->
+  <p class="other-topics"><strong>Other topics to mention if time allows:</strong> {comma list}.</p>
+
+  <h2 id="final">5. Final Design</h2>
+  <figure class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph Clients
+    client(("Client"))
+  end
+    </pre><figcaption>Final Design</figcaption></figure>
+  <ul><li><strong>Deep Dive 1</strong> → {component it added or changed}</li></ul>
+
+  <h2 id="levels">6. What is Expected at Each Level?</h2>
+  <div class="levels">
+    <section><h3>Mid-level</h3><p class="meta">80% breadth / 20% depth</p><ul><li>…</li></ul></section>
+    <section><h3>Senior</h3><p class="meta">60% breadth / 40% depth</p><ul><li>…</li></ul></section>
+    <section><h3>Staff+</h3><p class="meta">40% breadth / 60% depth</p><ul><li>…</li></ul></section>
+  </div>
+  <aside class="callout manager-note"><strong>For engineering managers</strong>{What a manager candidate should emphasize for this system.}</aside>
+
+  <h2 id="cheat-sheet">7. Interview Cheat Sheet</h2>
+  <p class="label">Talking points, in order</p>
+  <ol><li>…</li></ol>
+  <p class="label">Three trade-offs to say out loud</p>
+  <ul><li>{Choice A} vs {Choice B} — pick {X} because {reason}.</li></ul>
+  <p class="label">Likely interviewer follow-ups</p>
+  <ul><li>…</li></ul>
+</main>
